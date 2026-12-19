@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkpair · Palette contrast checker</title>
+<link rel="stylesheet" href="style.css"><script defer src="contrast.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><b><i aria-hidden="true"></i>Inkpair</b><a href="https://github.com/Santosh0607/palette-contrast">Contribute ↗</a></header>
+<main>
+<h1>Find a readable pair.</h1>
+<p>Explore opaque sRGB colors and check text contrast against WCAG 2.2.</p>
+<div class="layout">
+<div>
+<div id="preview"><div class="plate"><span>TYPE SPECIMEN</span><span id="pair"></span></div>
+<div class="big">Aa<span>.</span></div>
+<div class="sample" id="sample">A quiet morning by the lake.</div></div>
+<label for="copy" class="sampleLabel">Preview text</label>
+<input id="copy" type="text" maxlength="90" value="A quiet morning by the lake.">
+</div>
+<section class="panel" aria-label="Check a color pair">
+<div class="colors">
+<div><label for="ink">Text</label><div class="input"><input type="color" id="inkColor" aria-label="Choose text color"><input id="ink" spellcheck="false" maxlength="10"></div></div>
+<button id="swap" aria-label="Swap text and background">⇄</button>
+<div><label for="paper">Background</label><div class="input"><input type="color" id="paperColor" aria-label="Choose background color"><input id="paper" spellcheck="false" maxlength="10"></div></div>
+</div><div id="err" role="alert"></div>
+<div id="score" aria-live="polite"><div id="ratio"></div><div id="checks"></div></div>
+<div class="goal"><label for="target">Text contrast target</label><select id="target"><option value="3">3 : 1</option><option value="4.5" selected>4.5 : 1</option><option value="7">7 : 1</option></select></div>
+<div id="suggestion" aria-live="polite"></div>
+</section>
+</div>
+<section class="palette">
+<div class="bar"><h2>Palette explorer</h2><select id="presets" aria-label="Palette"><option>Bookshop</option><option>Lakefront</option><option>Midnight</option></select></div>
+<p>Choose a row for text and a column for its background. Each cell shows the contrast ratio. A check marks pairs that meet your selected target.</p>
+<div id="grid"></div>
+<div class="bar"><button id="download">Download palette CSS ↓</button><button id="add">Save current colors</button></div>
+<div id="feedback" role="status"></div>
+</section>
+<footer>For large text, WCAG uses at least 18 pt regular or 14 pt bold. Results use full precision before display rounding. Check the actual font, background and context separately.
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">AA guidance</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">AAA guidance</a></footer>
+</main></body></html>

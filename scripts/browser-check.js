@@ -1,0 +1,74 @@
+'use strict'
+// Run the real app in a temporary directory. Exercise its controls without a server.
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const {execFileSync} = require('node:child_process')
+const root = path.join(__dirname, '..')
+const temp = fs.mkdtempSync(path.join(os.tmpdir(),'ui-check-'))
+const injected = `
+<script>
+addEventListener('load', () => {
+  function check(value, label) { if (!value) throw new Error(label) }
+  const find = id => document.getElementById(id)
+  const click = id => find(id).click()
+  function change(item, value) {
+    item.value = value
+    item.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+  function select(id, value) {
+    find(id).value = value
+    find(id).dispatchEvent(new Event('change',{bubbles:true}))
+  }
+  let savedFile, bytes
+  URL.createObjectURL = blob => { bytes = blob.size; return 'blob:fixture' }
+  HTMLAnchorElement.prototype.click = function() { savedFile = this.download }
+  const fits = () => check(document.documentElement.scrollWidth <= window.innerWidth,
+    'Document overflow at ' + window.innerWidth)
+  try {
+    fits()
+    check(find('grid').querySelectorAll('button').length === 36, 'Palette matrix')
+    change(find('ink'),'bad input')
+    check(find('score').hidden && find('download').disabled, 'Invalid input')
+    change(find('ink'),'fff')
+    change(find('paper'),'fff')
+    find('suggestion').querySelector('button').click()
+    check(!find('checks').querySelector('b').classList.contains('fail'), 'Apply a passing color')
+    click('swap')
+    change(find('copy'),'<em>Hello</em>')
+    check(find('sample').textContent === '<em>Hello</em>', 'Literal preview')
+    select('presets','Midnight')
+    find('grid').querySelectorAll('button')[22].click()
+    change(find('ink'),'#aabbcc')
+    click('add')
+    check(find('grid').querySelectorAll('button').length === 49, 'Palette extended')
+    click('download')
+    check(savedFile === 'inkpair.css' && bytes > 90, 'Stylesheet export')
+    fits()
+    document.body.dataset.check = 'passed'
+  } catch (error) {
+    document.body.dataset.error = error.message
+  }
+})
+</script>`
+try {
+  for (const file of ['style.css','app.js','contrast.js']) {
+    fs.copyFileSync(path.join(root,file), path.join(temp,file))
+  }
+  const page = fs.readFileSync(path.join(root,'index.html'),'utf8')
+  const filename = path.join(temp,'index.html')
+  fs.writeFileSync(filename, page.replace('</body>',injected+'</body>'))
+  for (const width of [390,1280]) {
+    const html = execFileSync(process.env.CHROME_BIN || 'google-chrome', [
+      '--headless','--disable-background-networking','--no-first-run','--disable-dev-shm-usage',
+      '--user-data-dir='+path.join(temp,'profile-'+width),'--window-size='+width+',900',
+      '--dump-dom',require('node:url').pathToFileURL(filename).href
+    ], {timeout:30000,encoding:'utf8',stdio:['ignore','pipe','pipe']})
+    if (!html.includes('data-check="passed"')) {
+      throw new Error(width+'px failed. '+(html.match(/data-error="([^"]+)"/)?.[1] || 'Page did not initialize.'))
+    }
+    console.log('Browser checks passed at '+width+'px')
+  }
+} finally {
+  fs.rmSync(temp,{recursive:true,force:true})
+}
