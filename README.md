@@ -10,7 +10,14 @@ Extract the archive and open `index.html` in a modern browser. No package instal
 
 ## Try a tricky pair
 
-Enter `#767776` on `#FFFFFF`. The displayed ratio rounds to **4.50**, but normal-size AA still fails because the underlying value is below the threshold. The checker compares the unrounded result. Try the suggested color or change the background.
+Set **Background** to `#FFFFFF` and change just the **Text** color.
+
+| Text color | Displayed ratio | AA normal text |
+| --- | --- | --- |
+| `#767776` | 4.50 to 1 | Fail. The actual ratio is about 4.496. |
+| `#767676` | 4.54 to 1 | Pass. The rounding note disappears. |
+
+The checker compares the unrounded ratio. A note below the score explains when rounding makes a failing pair appear to meet a threshold.
 
 ## What it measures
 
@@ -30,7 +37,7 @@ Large means at least 18 pt regular or 14 pt bold. Read the W3C guidance for [min
 
 We welcome reproducible color cases, keyboard navigation improvements and ways to bring existing palettes into the checker. Include the two colors and the intended text size.
 
-[Find a good first issue](https://github.com/Santosh0607/palette-contrast/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [report a reproducible problem](https://github.com/Santosh0607/palette-contrast/issues/new). Check the existing discussion and open pull requests before starting.
+[Browse open issues](https://github.com/Santosh0607/palette-contrast/issues?q=is%3Aissue+is%3Aopen) and [check open pull requests](https://github.com/Santosh0607/palette-contrast/pulls) before starting. If you found a new problem, [report it with steps to reproduce](https://github.com/Santosh0607/palette-contrast/issues/new).
 
 ## Development
 
