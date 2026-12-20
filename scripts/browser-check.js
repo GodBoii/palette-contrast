@@ -28,8 +28,25 @@ addEventListener('load', () => {
   try {
     fits()
     check(find('grid').querySelectorAll('button').length === 36, 'Palette matrix')
+    change(find('paper'),'#fff')
+    const note = find('rounding-note')
+    check(note && find('score').contains(note) &&
+      find('score').getAttribute('aria-live') === 'polite', 'Rounding note is in the live result')
+    for (const [ink, threshold, row] of [['#959595',3,1],['#767776',4.5,0],['#545b54',7,2]]) {
+      change(find('ink'),ink)
+      check(find('ratio').textContent === threshold.toFixed(2)+' : 1', 'Rounded display')
+      check(find('checks').children[row].querySelector('b').textContent === 'Fail', 'Full-precision failure')
+      check(note.textContent.includes('below '+threshold.toFixed(2)+' : 1'), 'Explain the rounded failure')
+    }
+    change(find('ink'),'#767676')
+    check(find('checks').children[0].querySelector('b').textContent === 'Pass' &&
+      note.textContent === '', 'Clear note for a passing pair')
+    change(find('ink'),'#888888')
+    check(note.textContent === '', 'No note for a clear failure')
+    change(find('ink'),'#767776')
     change(find('ink'),'bad input')
     check(find('score').hidden && find('download').disabled, 'Invalid input')
+    check(note.textContent === '', 'Clear note for invalid input')
     change(find('ink'),'fff')
     change(find('paper'),'fff')
     find('suggestion').querySelector('button').click()

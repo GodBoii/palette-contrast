@@ -19,11 +19,13 @@ function setPair(a,b) {
 }
 function update() {
   const target = Number($('target').value)
+  const roundingNote = $('rounding-note')
   try {
     const colors = [hex($('ink').value),hex($('paper').value)]
     ;[ink, paper] = colors
   } catch (error) {
     $('err').textContent = error.message+' Preview uses the last valid pair.'
+    roundingNote.textContent = ''
     $('score').hidden = $('suggestion').hidden = true
     $('add').disabled = $('download').disabled = true
     matrix(target)
@@ -38,7 +40,13 @@ function update() {
   $('preview').style.background = paper
   $('pair').textContent = ink+' / '+paper
   const value = ratio(ink,paper)
-  $('ratio').textContent = value.toFixed(2)+' : 1'
+  const displayedRatio = value.toFixed(2)
+  $('ratio').textContent = displayedRatio+' : 1'
+  const rounded = Number(displayedRatio)
+  const roundsUpToThreshold = checks.some(([,level]) => value < level && rounded === level)
+  roundingNote.textContent = roundsUpToThreshold
+    ? 'Rounded up for display. The actual ratio is below '+displayedRatio+' : 1.'
+    : ''
   $('checks').replaceChildren()
   for (const [label,level] of checks) {
     const row = document.createElement('div')

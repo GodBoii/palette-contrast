@@ -18,7 +18,7 @@ button:hover{border-color:var(--black)}:focus-visible{outline:3px solid #185eb5;
 #swap{padding:6px 0;font-size:18px;height:42px}#ratio{font:bold 41px/1.2 Georgia,serif;letter-spacing:-1px;margin:18px 0}
 .check{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.check small{color:var(--muted);margin-left:auto}.check b{color:#136544;background:#e6f5eb;font-size:12px;padding:3px 9px;border-radius:6px}.check b.fail{color:#913119;background:#ffede7}
 .goal{margin:12px 0}.goal label{margin:0}.goal select{padding:6px}
-#suggestion,#err,#feedback{font-size:14px}#err{color:#a22a18}#err:not(:empty),#feedback:not(:empty){margin-top:12px}
+#rounding-note,#suggestion,#err,#feedback{font-size:14px}#rounding-note:empty{margin:0}#err{color:#a22a18}#err:not(:empty),#feedback:not(:empty){margin-top:12px}
 #suggestion button,#download{background:var(--black);color:#fff}
 .palette{padding:28px 0;border-top:1px solid var(--line)}.palette p{margin:12px 0 20px;font-size:14px;max-width:690px}
 .bar{flex-wrap:wrap}#grid{overflow:auto;margin-bottom:19px;padding:4px 0 10px}table{border-spacing:4px;min-width:100%}th{font:12px monospace;text-align:left}
